@@ -194,6 +194,12 @@ function restoreFormData() {
     }
 }
 
+const phoneInput = document.getElementById("phone");
+
+phoneInput.addEventListener("input", function () {
+    // Оставляю только цифры, плюс, пробелы, скобки и дефисы
+    phoneInput.value = phoneInput.value.replace(/[^0-9+\s\-()]/g, "");
+});
 // Сохраняю данные при вводе текста в поля формы
 form.addEventListener("input", saveFormData);
 
